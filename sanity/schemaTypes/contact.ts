@@ -18,6 +18,12 @@ export default defineType({
       validation: (Rule) => Rule.required().email(),
     }),
     defineField({
+      name: "budget",
+      title: "Budget",
+      type: "string",
+      description: "The client's budget for the project (e.g., '500 USD')",
+    }),
+    defineField({
       name: "subject",
       title: "Subject",
       type: "string",
@@ -68,9 +74,8 @@ export default defineType({
         archived: "📁",
       };
       return {
-        title: `${
-          statusEmoji[status as keyof typeof statusEmoji] || ""
-        } ${title}`,
+        title: `${statusEmoji[status as keyof typeof statusEmoji] || ""
+          } ${title}`,
         subtitle: subtitle,
       };
     },

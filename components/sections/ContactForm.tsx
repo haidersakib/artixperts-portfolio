@@ -45,8 +45,8 @@ export function ContactForm() {
       {status.type && (
         <div
           className={`mb-6 p-4 rounded-lg text-sm ${status.type === "success"
-              ? "bg-green-100 text-green-800"
-              : "bg-red-100 text-red-800"
+            ? "bg-green-100 text-green-800"
+            : "bg-red-100 text-red-800"
             }`}
         >
           {status.message}
@@ -84,6 +84,32 @@ export function ContactForm() {
           />
         </div>
 
+
+        <div>
+          <label htmlFor="budget" className="block text-gray-700 mb-2">
+            Budget
+          </label>
+          <div className="flex gap-4">
+            <input
+              type="number"
+              id="budgetAmount"
+              name="budgetAmount"
+              placeholder="500"
+              className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-300"
+              disabled={isPending}
+            />
+            <select
+              name="budgetCurrency"
+              className="px-4 py-3 rounded-lg border border-gray-200 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all duration-300 bg-white"
+              disabled={isPending}
+              defaultValue="USD"
+            >
+              <option value="USD">USD</option>
+              <option value="BDT">BDT</option>
+            </select>
+          </div>
+        </div>
+
         <div>
           <label htmlFor="message" className="block text-gray-700 mb-2">
             Project Details
@@ -102,7 +128,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isPending}
-          className="w-full bg-gradient-to-r from-purple-600 to-teal-600 text-white py-4 px-6 rounded-lg font-bold hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full bg-linear-to-r from-purple-600 to-teal-600 text-white py-4 px-6 rounded-lg font-bold hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Send className="w-5 h-5" />
           {isPending ? "Sending..." : "Send Message"}

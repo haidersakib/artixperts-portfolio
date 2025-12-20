@@ -88,8 +88,10 @@ export async function BlogSection() {
                     </div>
                   </div>
 
-                  <h3 className="text-lg @md/card:text-xl font-semibold group-hover:text-primary transition-colors line-clamp-2">
-                    {post.title}
+                  <h3 className="text-lg @md/card:text-xl font-semibold group-hover:text-primary transition-colors line-clamp-2 cursor-pointer">
+                    <Link href={`/blog/${post.slug?.current}`}>
+                      {post.title}
+                    </Link>
                   </h3>
 
                   <p className="text-muted-foreground text-xs @md/card:text-sm line-clamp-3">

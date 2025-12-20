@@ -16,7 +16,7 @@ function PortfolioContent() {
       <TopNavbar />
       <FloatingNavbar />
       <HeroSection />
-      <AboutSection />
+      {/* <AboutSection /> */}
       <SkillsSection />
       <ProjectsSection />
       <TestimonialsSection />
